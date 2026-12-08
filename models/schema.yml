@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw_banking
+    database: BANKING_DW
+    schema: RAW
+    tables:
+      - name: FX_RATES
+
+models:
+  - name: stg_fx_rates
+    columns:
+      - name: RATE_DATE
+        tests:
+          - not_null
+      - name: EXCHANGE_RATE
+        tests:
+          - not_null
