@@ -1,18 +1,26 @@
 version: 2
 
 sources:
-  - name: raw_banking
+  - name: banking_raw
     database: BANKING_DW
     schema: RAW
     tables:
-      - name: FX_RATES
+      - name: fx_rates
+        identifier: FX_RATES
 
 models:
   - name: stg_fx_rates
+    description: Cleansed and standardized foreign exchange rates from raw landing data.
     columns:
-      - name: RATE_DATE
+      - name: rate_date
         tests:
           - not_null
-      - name: EXCHANGE_RATE
+      - name: base_currency
+        tests:
+          - not_null
+      - name: target_currency
+        tests:
+          - not_null
+      - name: exchange_rate
         tests:
           - not_null
